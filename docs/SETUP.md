@@ -127,7 +127,7 @@ cannot forward transcripts or read verdicts.
 5. **Fallback**: Generate a PSK from the app's MCP controls, copy it, and
    paste it into the control center's manual pairing field.
 6. Refresh the control center status. All indicators (MCP endpoint,
-   divergence engine, behavioral model) should show healthy.
+   divergence engine) should show healthy.
 
 ### Linux (host_kind = edamame_posture)
 
@@ -173,11 +173,10 @@ Checks performed:
 | credential | PSK credential file exists and is non-empty |
 | mcp_endpoint | EDAMAME MCP endpoint is reachable and responds |
 | divergence_engine | Divergence engine is running on the EDAMAME host |
-| behavioral_model | A behavioral model has been published for this agent |
 
 Flags:
 
-- `--strict` -- treat a missing behavioral model as a failure (useful for CI).
+- `--strict` -- treat a package that is not paired yet as a failure (useful for CI).
 - `--json` -- emit machine-readable JSON output.
 - `--config <path>` -- override the config file path.
 
@@ -218,8 +217,8 @@ from the app.
 
 ### No behavioral model after pairing
 
-**Symptom**: Health check reports `behavioral_model: FAIL` even though
-pairing succeeded.
+**Symptom**: The EDAMAME app shows no behavioral model for Claude Desktop
+even though pairing succeeded.
 
 1. Ensure Claude Desktop has active session transcripts. The extrapolator
    only processes transcripts modified within the `transcript_recency_hours`

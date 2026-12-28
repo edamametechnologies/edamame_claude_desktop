@@ -1,6 +1,6 @@
 # EDAMAME for Claude Desktop
 
-> **ARCHIVED (EDAMAME 1.7.0):** Level-2 agent plugin distribution is retired. Host-side transcript observation is the default monitoring path; prevention is via **nono** / **srt** governance harnesses. The remaining release gate is [edamame_posture fleet monitoring](https://github.com/edamametechnologies/edamame_posture_cli/blob/main/.github/workflows/agent_monitoring_e2e.yml).
+> **RETIRED.** Version 2.4.0 is the last version of this plugin, and this repository is read-only. You do not need the plugin: EDAMAME reads Claude Desktop's activity directly on the computer where Claude Desktop runs, with nothing to install in Claude Desktop. You can uninstall it, or update to 2.4.0 if you keep it: earlier versions report a health warning with EDAMAME 2.4.0. To restrict what an agent can do, use a sandbox such as **nono** or **srt**.
 
 Runtime behavioral monitoring for Claude Desktop. EDAMAME Security monitors Claude
 Desktop **automatically**: its host-side observer runs two-plane divergence detection
@@ -32,8 +32,9 @@ weaken, that guarantee.
    container), this package forwards them via MCP
    (`upsert_behavioral_model_from_raw_sessions`) instead.
 3. EDAMAME evaluates behavioral intent against live system telemetry.
-4. Divergence verdicts (`CLEAN`, `DIVERGENCE`, `NO_MODEL`, `STALE`) surface in EDAMAME
-   (and, for convenience, through this package's control center or health checks).
+4. Divergence verdicts (`CLEAN`, `DIVERGENCE`, `NO_MODEL`, `STALE`) surface in EDAMAME.
+   This package's control center and health checks read them over MCP, where a verdict
+   the engine could not grade (`NO_MODEL`, `STALE`) reads `CLEAN`: no divergence reported.
 
 ## Observer vs plugin: what provides the security
 
